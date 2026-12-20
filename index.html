@@ -611,6 +611,39 @@
     </div>
   </div>
 
+  <!-- January 2027 -->
+  <div class="month-block" style="margin-top:36px;">
+    <div class="month-header">
+      <h2>January 2027</h2>
+      <div class="line"></div>
+    </div>
+    <div class="calendar" id="jan-calendar"></div>
+  </div>
+
+  <!-- January Stats -->
+  <div class="stats-grid">
+    <div class="stat-card card-flight">
+      <div class="stat-icon">✈️</div>
+      <div class="stat-value" id="jan-stat-flights">—</div>
+      <div class="stat-label">Flights</div>
+    </div>
+    <div class="stat-card card-hours">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-value" id="jan-stat-hours">—</div>
+      <div class="stat-label">Block Hours</div>
+    </div>
+    <div class="stat-card card-off">
+      <div class="stat-icon">🏖️</div>
+      <div class="stat-value" id="jan-stat-off">—</div>
+      <div class="stat-label">Days Off</div>
+    </div>
+    <div class="stat-card card-standby">
+      <div class="stat-icon">🔔</div>
+      <div class="stat-value" id="jan-stat-standby">—</div>
+      <div class="stat-label">Standby</div>
+    </div>
+  </div>
+
 </div>
 
 <!-- Modal -->
@@ -880,6 +913,58 @@ const rosterDataDec = {
   '2026-12-31': [{ type:'flight', label:'HKG → BKK', dep:'0955L', arr:'1200L', duty:'CX0615', ac:'33E', block:'3:05', dutyStart:'0830L', dutyEnd:'1230L', dutyPeriod:'5:00' }],
 };
 
+const rosterDataJan = {
+  '2027-01-01': [{ type:'off', label:'Day Off' }],
+  '2027-01-02': [{ type:'off', label:'Day Off' }],
+  '2027-01-03': [{ type:'flight', label:'BKK → HKG', dep:'1745L', arr:'2135L', duty:'CX0708', ac:'33B', block:'2:50', dutyStart:'1625L', dutyEnd:'2205L', dutyPeriod:'4:40' }],
+  '2027-01-04': [
+    { type:'flight', label:'HKG → HKT', dep:'1500L', arr:'1745L', duty:'CX0773', ac:'33B', block:'3:45', dutyStart:'1335L' },
+    { type:'flight', label:'HKT → HKG', dep:'1850L', arr:'2325L', duty:'CX0778', ac:'33B', block:'3:35', dutyEnd:'2355L', dutyPeriod:'10:20' },
+  ],
+  '2027-01-05': [
+    { type:'flight', label:'HKG → SGN', dep:'1645L', arr:'1835L', duty:'CX0795', ac:'33P', block:'2:50', dutyStart:'1520L' },
+    { type:'flight', label:'SGN → HKG', dep:'1945L', arr:'2325L', duty:'CX0764', ac:'33P', block:'2:40', dutyEnd:'2355L', dutyPeriod:'8:35' },
+  ],
+  '2027-01-06': [{ type:'flight', label:'HKG → BKK', dep:'1600L', arr:'1805L', duty:'CX0701', ac:'77P', block:'3:05', dutyStart:'1435L', dutyEnd:'1835L', dutyPeriod:'5:00' }],
+  '2027-01-07': [{ type:'off', label:'Day Off' }],
+  '2027-01-08': [{ type:'off', label:'Day Off' }],
+  '2027-01-09': [{ type:'off', label:'Day Off' }],
+  '2027-01-10': [{ type:'off', label:'Day Off' }],
+  '2027-01-11': [{ type:'flight', label:'BKK → HKG', dep:'1245L', arr:'1635L', duty:'CX0788', ac:'35G', block:'2:50', dutyStart:'1125L', dutyEnd:'1705L', dutyPeriod:'4:40' }],
+  '2027-01-12': [
+    { type:'flight', label:'HKG → SIN', dep:'0900L', arr:'1300L', duty:'CX0759', ac:'35G', block:'4:00', dutyStart:'0735L' },
+    { type:'flight', label:'SIN → HKG', dep:'1405L', arr:'1815L', duty:'CX0758', ac:'35G', block:'4:10', dutyEnd:'1845L', dutyPeriod:'11:10' },
+  ],
+  '2027-01-13': [
+    { type:'flight', label:'HKG → KHH', dep:'1040L', arr:'1210L', duty:'CX0424', ac:'33J', block:'1:30', dutyStart:'0915L' },
+    { type:'flight', label:'KHH → HKG', dep:'1315L', arr:'1500L', duty:'CX0423', ac:'33J', block:'1:45', dutyEnd:'1530L', dutyPeriod:'6:15' },
+  ],
+  '2027-01-14': [{ type:'flight', label:'HKG → BKK', dep:'0830L', arr:'1035L', duty:'CX0705', ac:'77J', block:'3:05', dutyStart:'0705L', dutyEnd:'1105L', dutyPeriod:'5:00' }],
+  '2027-01-15': [{ type:'off', label:'Day Off' }],
+  '2027-01-16': [{ type:'off', label:'Day Off' }],
+  '2027-01-17': [{ type:'off', label:'Day Off' }],
+  '2027-01-18': [{ type:'off', label:'Day Off' }],
+  '2027-01-19': [{ type:'flight', label:'BKK → HKG', dep:'1245L', arr:'1635L', duty:'CX0788', ac:'35G', block:'2:50', dutyStart:'1125L', dutyEnd:'1705L', dutyPeriod:'4:40' }],
+  '2027-01-20': [
+    { type:'flight', label:'HKG → NKG', dep:'1030L', arr:'1300L', duty:'CX0356', ac:'33P', block:'2:30', dutyStart:'0905L' },
+    { type:'flight', label:'NKG → HKG', dep:'1415L', arr:'1710L', duty:'CX0357', ac:'33P', block:'2:55', dutyEnd:'1740L', dutyPeriod:'8:35' },
+  ],
+  '2027-01-21': [
+    { type:'flight', label:'HKG → CGO', dep:'1225L', arr:'1500L', duty:'CX0952', ac:'33B', block:'2:35', dutyStart:'1100L' },
+    { type:'flight', label:'CGO → HKG', dep:'1615L', arr:'1910L', duty:'CX0957', ac:'33B', block:'2:55', dutyEnd:'1940L', dutyPeriod:'8:40' },
+  ],
+  '2027-01-22': [{ type:'flight', label:'HKG → BKK', dep:'1600L', arr:'1805L', duty:'CX0701', ac:'77P', block:'3:05', dutyStart:'1435L', dutyEnd:'1835L', dutyPeriod:'5:00' }],
+  '2027-01-23': [{ type:'off', label:'Day Off' }],
+  '2027-01-24': [{ type:'off', label:'Day Off' }],
+  '2027-01-25': [{ type:'off', label:'Day Off' }],
+  '2027-01-26': [{ type:'off', label:'Day Off' }],
+  '2027-01-27': [{ type:'off', label:'Annual Leave' }],
+  '2027-01-28': [{ type:'off', label:'Annual Leave' }],
+  '2027-01-29': [{ type:'off', label:'Annual Leave' }],
+  '2027-01-30': [{ type:'off', label:'Annual Leave' }],
+  '2027-01-31': [{ type:'off', label:'Annual Leave' }],
+};
+
 function typeClass(t) {
   const m = { flight:'type-flight', sb:'type-off', off:'type-off', ground:'type-off', pg:'type-off', reserve:'type-reserve', training:'type-training' };
   return m[t] || 'type-off';
@@ -922,7 +1007,7 @@ function openModal(dateStr, duties) {
   const d = new Date(dateStr + 'T00:00:00');
   const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  modalDate.textContent = `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]} 2026`;
+  modalDate.textContent = `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
 
   const t = duties[0].type;
   modalTitle.textContent = t === 'flight'
@@ -1078,6 +1163,7 @@ function renderMonth(containerId, year, month, data) {
 }
 
 renderMonth('dec-calendar', 2026, 12, rosterDataDec);
+renderMonth('jan-calendar', 2027, 1, rosterDataJan);
 
 // ── Calculate Stats ───────────────────────────────────────
 function calcStats(data, prefix) {
@@ -1108,12 +1194,13 @@ function calcStats(data, prefix) {
 }
 
 calcStats(rosterDataDec, 'dec');
+calcStats(rosterDataJan, 'jan');
 
 // ── Countdown to next duty (real-time) ───────────────────
 function getNextDuty() {
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-  const combined = { ...rosterData, ...rosterDataJul, ...rosterDataAug, ...rosterDataSep, ...rosterDataDec };
+  const combined = { ...rosterData, ...rosterDataJul, ...rosterDataAug, ...rosterDataSep, ...rosterDataDec, ...rosterDataJan };
   const sorted = Object.keys(combined).sort();
 
   for (const dateStr of sorted) {
@@ -1140,6 +1227,7 @@ function calcCountdown() {
     if (entry[0].dutyStart) route += `  ·  ${entry[0].dutyStart}`;
   } else if (t === 'reserve') route = `🔔 ${entry[0].label}`;
   else if (t === 'training') route = `📚 ${entry[0].label}`;
+  else route = `🏢 ${entry[0].label}`;
 
   const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
